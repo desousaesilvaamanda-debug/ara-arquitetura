@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ara Arquitetura — Espaços que elevam, libertam e conectam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0EA;
+    --terracota: #A0432A;
+    --orange: #C8621A;
+    --olive: #4A5A2A;
+    --dark: #2C1A0E;
+    --muted: #8B7A6A;
+    --card: #EDE8E0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  * { cursor: none; }
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--terracota);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+  #cursor.hover {
+    width: 40px; height: 40px;
+    background: rgba(160,67,42,0.2);
+    border: 1.5px solid var(--terracota);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(245,240,234,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo svg { width: 36px; height: 36px; }
+
+  .nav-wordmark {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .nav-wordmark span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--terracota);
+    letter-spacing: -0.5px;
+  }
+  .nav-wordmark span:last-child {
+    font-size: 9px; letter-spacing: 3px;
+    color: var(--olive); text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px; letter-spacing: 1px;
+    color: var(--muted); text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--terracota); }
+
+  .nav-cta {
+    background: var(--terracota);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 13px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: none !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--orange) !important; color: white !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 48px 80px 80px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--olive);
+    margin-bottom: 40px;
+    width: fit-content;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--olive);
+    border-radius: 50%; flex-shrink: 0;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--terracota);
+  }
+
+  .hero-sub {
+    font-size: 17px; line-height: 1.7;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 52px;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--terracota);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 15px; font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--terracota);
+    padding: 16px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 15px;
+    border: 1.5px solid var(--terracota);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--terracota); color: white; transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-wrap {
+    position: absolute; inset: 0;
+    opacity: 0; animation: fadeIn 1.2s 0.3s forwards;
+  }
+
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* Overlay shapes on hero */
+  .hero-shape-1 {
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: var(--olive);
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: 3;
+  }
+  .hero-shape-2 {
+    position: absolute;
+    top: 40px; right: -40px;
+    width: 200px; height: 200px;
+    background: var(--orange);
+    border-radius: 50%;
+    opacity: 0.2;
+    z-index: 3;
+  }
+
+  /* Floating card on hero */
+  .hero-card {
+    position: absolute;
+    bottom: 60px; left: -40px;
+    background: white;
+    border-radius: 20px;
+    padding: 24px 28px;
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(44,26,14,0.15);
+    opacity: 0; animation: fadeUp 0.8s 1s forwards;
+    min-width: 220px;
+  }
+  .hero-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--terracota);
+  }
+  .hero-card-label {
+    font-size: 12px; color: var(--muted);
+    line-height: 1.4; margin-top: 4px;
+  }
+  .hero-card-bar {
+    height: 3px; background: var(--card);
+    border-radius: 2px; margin: 12px 0 0;
+  }
+  .hero-card-bar-fill {
+    height: 3px; background: var(--terracota);
+    border-radius: 2px; width: 60%;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--dark);
+    padding: 40px 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .stat-item {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    color: var(--orange);
+  }
+  .stat-label {
+    font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 120px 80px; }
+
+  .section-tag {
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--terracota);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before {
+    content: ''; width: 24px; height: 2px;
+    background: var(--terracota); flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+
+  /* ── PROBLEMA ── */
+  #problema {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .problema-left {}
+
+  .problema-text {
+    font-size: 17px; line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+
+  .problema-cards {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .problema-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex; align-items: center; gap: 20px;
+    transition: transform 0.3s;
+  }
+  .problema-card:hover { transform: translateX(8px); }
+
+  .pc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--terracota);
+    flex-shrink: 0; min-width: 70px;
+  }
+
+  .pc-text strong {
+    display: block; font-size: 14px; color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .pc-text span { font-size: 13px; color: var(--muted); }
+
+  .problema-right {
+    position: relative;
+  }
+
+  .problema-img {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 24px;
+    display: block;
+  }
+
+  .problema-badge {
+    position: absolute;
+    top: 32px; left: -32px;
+    background: var(--terracota);
+    color: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    width: 160px;
+  }
+  .pb-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+  }
+  .pb-text { font-size: 11px; line-height: 1.4; opacity: 0.85; margin-top: 4px; }
+
+  .problema-shape {
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 150px; height: 150px;
+    background: var(--olive);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.4;
+  }
+
+  /* ── SOLUÇÃO ── */
+  #solucao {
+    background: var(--dark);
+    border-radius: 40px;
+    margin: 0 40px;
+    padding: 100px 80px;
+  }
+
+  #solucao .section-tag { color: var(--orange); }
+  #solucao .section-tag::before { background: var(--orange); }
+  #solucao .section-title { color: white; }
+
+  .solucao-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 64px;
+  }
+
+  .solucao-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: all 0.3s;
+  }
+  .solucao-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-6px);
+    border-color: rgba(200,98,26,0.4);
+  }
+
+  .sc-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-size: 22px;
+  }
+  .sc-icon.t { background: rgba(160,67,42,0.3); }
+  .sc-icon.o { background: rgba(200,98,26,0.3); }
+  .sc-icon.g { background: rgba(74,90,42,0.3); }
+
+  .sc-title {
+    font-size: 18px; font-weight: 600;
+    color: white; margin-bottom: 12px;
+  }
+
+  .sc-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* ── DIFERENCIAIS ── */
+  #diferenciais {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .dif-right {}
+
+  .dif-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 28px;
+    margin-top: 48px;
+  }
+
+  .dif-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--card);
+  }
+  .dif-item:last-child { border: none; padding-bottom: 0; }
+
+  .dif-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; color: var(--terracota);
+    flex-shrink: 0; padding-top: 2px;
+  }
+
+  .dif-content strong {
+    display: block; font-size: 16px; color: var(--dark);
+    margin-bottom: 6px; font-weight: 500;
+  }
+  .dif-content span { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .dif-left {
+    position: relative;
+  }
+
+  .dif-img-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .dif-img {
+    border-radius: 16px;
+    object-fit: cover;
+    width: 100%;
+    display: block;
+  }
+
+  .dif-img:first-child {
+    height: 320px;
+    grid-row: span 2;
+    margin-top: 40px;
+  }
+  .dif-img:nth-child(2) { height: 180px; }
+  .dif-img:nth-child(3) { height: 124px; }
+
+  /* ── FUNDADORA ── */
+  #fundadora {
+    background: var(--card);
+    border-radius: 40px;
+    margin: 0 40px;
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .fund-img-wrap {
+    position: relative;
+  }
+
+  .fund-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 24px;
+    display: block;
+  }
+
+  .fund-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--terracota);
+    color: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+  }
+  .fb-award { font-size: 20px; margin-bottom: 6px; }
+  .fb-text { font-size: 11px; line-height: 1.4; opacity: 0.9; max-width: 120px; }
+
+  .fund-right {}
+
+  .fund-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .fund-role {
+    font-size: 13px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--olive);
+    margin-bottom: 32px;
+  }
+  .fund-bio {
+    font-size: 16px; line-height: 1.8;
+    color: var(--muted); margin-bottom: 48px;
+  }
+
+  .timeline {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .tl-year {
+    background: var(--terracota);
+    color: white;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px; font-weight: 600;
+    text-align: center;
+  }
+  .tl-year.alt { background: var(--olive); }
+
+  .tl-content strong {
+    display: block; font-size: 14px; color: var(--dark);
+    margin-bottom: 3px;
+  }
+  .tl-content span { font-size: 13px; color: var(--muted); }
+
+  /* ── CONTATO ── */
+  #contato {
+    text-align: center;
+    padding: 120px 80px;
+  }
+
+  #contato .section-tag { justify-content: center; }
+  #contato .section-tag::before { display: none; }
+  #contato .section-title { max-width: 560px; margin: 0 auto 24px; }
+
+  .contato-sub {
+    font-size: 17px; color: var(--muted);
+    margin-bottom: 52px; max-width: 460px; margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .contato-actions {
+    display: flex; gap: 16px; justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 48px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .footer-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .footer-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: white;
+  }
+  .footer-logo small {
+    display: block; font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--orange);
+  }
+
+  .footer-tagline {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  .footer-copy {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ── DECORATIVE BIRD SVG ── */
+  .ara-bird-hero {
+    position: absolute;
+    bottom: 40px; right: 40px;
+    width: 180px; opacity: 0.12;
+    z-index: 1;
+  }
+
+  /* ── ORGANIC SHAPES ── */
+  .shape-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 100px 24px 60px; }
+    .stats-strip { grid-template-columns: 1fr; padding: 40px 24px; gap: 24px; }
+    .stat-item { border: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 24px; }
+    section { padding: 80px 24px; }
+    #problema, #diferenciais { grid-template-columns: 1fr; gap: 48px; }
+    .problema-right, .dif-left { display: none; }
+    #solucao, #fundadora { margin: 0 16px; padding: 60px 28px; }
+    .solucao-grid { grid-template-columns: 1fr; }
+    #fundadora { grid-template-columns: 1fr; }
+    .fund-img-wrap { max-width: 280px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo hover-target">
+    <svg viewBox="0 0 40 40" fill="none">
+      <!-- Simplified ara bird -->
+      <ellipse cx="20" cy="22" rx="10" ry="13" fill="#A0432A"/>
+      <circle cx="20" cy="10" rx="8" ry="7" fill="#C8621A"/>
+      <ellipse cx="14" cy="28" rx="5" ry="7" fill="#4A5A2A" transform="rotate(-15 14 28)"/>
+      <circle cx="23" cy="8" r="2" fill="#2C1A0E"/>
+      <ellipse cx="27" cy="10" rx="4" ry="3" fill="#F4A0A0" transform="rotate(20 27 10)"/>
+    </svg>
+    <div class="nav-wordmark">
+      <span>ara</span>
+      <span>arquitetura</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#problema" class="hover-target">O Problema</a></li>
+    <li><a href="#solucao" class="hover-target">A Solução</a></li>
+    <li><a href="#fundadora" class="hover-target">Quem somos</a></li>
+    <li><a href="#contato" class="nav-cta hover-target">Fale conosco</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Arquitetura Neuroinclusiva · Brasília</div>
+
+    <h1 class="hero-title">
+      Espaços que<br>
+      <em>elevam,</em> libertam<br>
+      e conectam.
+    </h1>
+
+    <p class="hero-sub">
+      Arquitetura brasileira guiada por ciência, construída com propósito.
+      Cada projeto orientado por neurociência para quem mais precisa de um espaço que respeite o cérebro humano.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#solucao" class="btn-primary hover-target">Conheça a Ara</a>
+      <a href="#contato" class="btn-ghost hover-target">Entre em contato</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <!-- Placeholder architectural image -->
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#C8621A22,#4A5A2A22,#A0432A33);display:flex;align-items:center;justify-content:center;position:relative;">
+        <!-- Large decorative bird -->
+        <svg viewBox="0 0 300 400" style="width:70%;opacity:0.25;" fill="none">
+          <ellipse cx="150" cy="260" rx="90" ry="120" fill="#A0432A"/>
+          <circle cx="150" cy="120" rx="75" ry="65" fill="#C8621A"/>
+          <ellipse cx="90" cy="330" rx="45" ry="75" fill="#4A5A2A" transform="rotate(-15 90 330)"/>
+          <circle cx="175" cy="95" r="18" fill="#2C1A0E"/>
+          <circle cx="182" cy="90" r="5" fill="white"/>
+          <ellipse cx="200" cy="115" rx="30" ry="22" fill="#F4AAAA" transform="rotate(20 200 115)"/>
+        </svg>
+        <!-- Geometric shapes -->
+        <div style="position:absolute;top:60px;right:60px;width:120px;height:120px;background:#A0432A;border-radius:50%;opacity:0.3;"></div>
+        <div style="position:absolute;bottom:80px;left:40px;width:80px;height:160px;background:#4A5A2A;border-radius:80px;opacity:0.25;"></div>
+        <div style="position:absolute;top:200px;right:30px;width:60px;height:60px;background:#C8621A;border-radius:50%;opacity:0.35;"></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-num">50M+</div>
+      <div class="hero-card-label">pessoas com epilepsia<br>no mundo precisam de<br>arquitetura que as entenda</div>
+      <div class="hero-card-bar"><div class="hero-card-bar-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num">50M+</div>
+    <div class="stat-label">pessoas com epilepsia no mundo</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">3,8M+</div>
+    <div class="stat-label">brasileiros com TEA, Alzheimer e Parkinson</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">0</div>
+    <div class="stat-label">escritórios especializados em neuroinclusão no Brasil</div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="problema-left reveal">
+    <div class="section-tag">O Problema</div>
+    <h2 class="section-title">O ambiente construído ignora o cérebro humano.</h2>
+    <p class="problema-text">
+      Milhões de brasileiros com condições neurológicas vivem em espaços que amplificam o estresse, reduzem a autonomia e ignoram suas necessidades específicas. A arquitetura convencional simplesmente ignora o cérebro.
+    </p>
+
+    <div class="problema-cards">
+      <div class="problema-card">
+        <div class="pc-num">50M+</div>
+        <div class="pc-text">
+          <strong>Epilepsia</strong>
+          <span>Exige controle rigoroso de iluminação, padrões visuais e organização espacial</span>
+        </div>
+      </div>
+      <div class="problema-card">
+        <div class="pc-num">2,4M</div>
+        <div class="pc-text">
+          <strong>TEA no Brasil</strong>
+          <span>Ambientes sensorialmente inadequados amplificam crises e reduzem qualidade de vida</span>
+        </div>
+      </div>
+      <div class="problema-card">
+        <div class="pc-num">1,4M</div>
+        <div class="pc-text">
+          <strong>Alzheimer e Parkinson</strong>
+          <span>Espaços que não garantem autonomia e segurança para quem mais precisa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="problema-right reveal">
+    <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,#EDE8E0,#C8621A22,#4A5A2A22);border-radius:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <svg viewBox="0 0 200 280" style="width:55%;opacity:0.3;" fill="none">
+        <ellipse cx="100" cy="185" rx="65" ry="88" fill="#A0432A"/>
+        <circle cx="100" cy="82" rx="55" ry="48" fill="#C8621A"/>
+        <ellipse cx="58" cy="235" rx="33" ry="52" fill="#4A5A2A" transform="rotate(-15 58 235)"/>
+        <circle cx="118" cy="60" r="13" fill="#2C1A0E"/>
+        <ellipse cx="135" cy="80" rx="22" ry="16" fill="#F4AAAA" transform="rotate(20 135 80)"/>
+      </svg>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(transparent,rgba(160,67,42,0.2));border-radius:0 0 24px 24px;"></div>
+    </div>
+    <div class="problema-badge">
+      <div class="pb-num">0</div>
+      <div class="pb-text">escritórios especializados no Brasil</div>
+    </div>
+    <div class="problema-shape"></div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="section-tag reveal">A Solução</div>
+  <h2 class="section-title reveal" style="max-width:600px;">Arquitetura guiada por ciência, construída com propósito.</h2>
+
+  <div class="solucao-grid">
+    <div class="solucao-card reveal">
+      <div class="sc-icon t">🔬</div>
+      <div class="sc-title">Evidence-Based Design</div>
+      <div class="sc-text">Cada decisão projetual orientada por evidências científicas. Materiais, luz, cor e forma escolhidos com base em dados clínicos e neurológicos.</div>
+    </div>
+    <div class="solucao-card reveal">
+      <div class="sc-icon o">🧠</div>
+      <div class="sc-title">Neurociência Aplicada</div>
+      <div class="sc-text">Projetos para epilepsia, TEA, Alzheimer e Parkinson. Ambientes que reduzem crises, estimulam bem-estar e garantem autonomia.</div>
+    </div>
+    <div class="solucao-card reveal">
+      <div class="sc-icon g">🌿</div>
+      <div class="sc-title">Arquitetura Brasileira</div>
+      <div class="sc-text">Identidade, cultura e território do Brasil como eixo criativo. Do residencial ao comercial, do espaço privado ao público.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais" style="margin-top:80px;">
+  <div class="dif-left reveal">
+    <div class="dif-img-wrap">
+      <div style="height:320px;background:linear-gradient(135deg,#C8621A33,#A0432A44);border-radius:16px;grid-row:span 2;margin-top:40px;display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 120 160" style="width:70%;opacity:0.4;" fill="none">
+          <ellipse cx="60" cy="105" rx="40" ry="52" fill="#A0432A"/>
+          <circle cx="60" cy="48" rx="34" ry="30" fill="#C8621A"/>
+          <ellipse cx="36" cy="138" rx="20" ry="32" fill="#4A5A2A" transform="rotate(-12 36 138)"/>
+          <circle cx="72" cy="34" r="8" fill="#2C1A0E"/>
+        </svg>
+      </div>
+      <div style="height:180px;background:linear-gradient(135deg,#4A5A2A33,#4A5A2A55);border-radius:16px;"></div>
+      <div style="height:124px;background:linear-gradient(135deg,#A0432A22,#C8621A33);border-radius:16px;"></div>
+    </div>
+  </div>
+
+  <div class="dif-right reveal">
+    <div class="section-tag">Diferenciais</div>
+    <h2 class="section-title">Por que a Ara é diferente?</h2>
+
+    <ul class="dif-list">
+      <li class="dif-item">
+        <span class="dif-num">01</span>
+        <div class="dif-content">
+          <strong>Campo pouco explorado no Brasil</strong>
+          <span>Primeiro mover numa categoria em crescimento global. Enquanto países como EUA e Reino Unido já possuem diretrizes, o Brasil ainda não tem referências especializadas.</span>
+        </div>
+      </li>
+      <li class="dif-item">
+        <span class="dif-num">02</span>
+        <div class="dif-content">
+          <strong>Alto impacto social e clínico</strong>
+          <span>Cada projeto tem potencial de mudar a qualidade de vida de pessoas com condições neurológicas — reduzindo crises, ampliando autonomia e gerando bem-estar real.</span>
+        </div>
+      </li>
+      <li class="dif-item">
+        <span class="dif-num">03</span>
+        <div class="dif-content">
+          <strong>Sustentabilidade no DNA</strong>
+          <span>Materiais, processos e escolhas projetuais orientados por critérios de sustentabilidade ambiental e humana.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FUNDADORA -->
+<section id="fundadora">
+  <div class="fund-img-wrap reveal">
+    <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,#A0432A44,#C8621A22,#4A5A2A33);border-radius:24px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative;">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 280" style="width:60%;opacity:0.2;" fill="none">
+          <ellipse cx="100" cy="185" rx="65" ry="88" fill="#A0432A"/>
+          <circle cx="100" cy="82" rx="55" ry="48" fill="#C8621A"/>
+          <ellipse cx="58" cy="235" rx="33" ry="52" fill="#4A5A2A" transform="rotate(-15 58 235)"/>
+          <circle cx="118" cy="60" r="13" fill="#2C1A0E"/>
+        </svg>
+      </div>
+      <div style="position:relative;z-index:2;text-align:center;padding:32px;color:white;">
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;">Amanda de Sousa</div>
+        <div style="font-size:12px;letter-spacing:2px;opacity:0.8;text-transform:uppercase;margin-top:4px;">Fundadora & Diretora Criativa</div>
+      </div>
+    </div>
+    <div class="fund-badge">
+      <div class="fb-award">🏆</div>
+      <div class="fb-text">Sprint IDP 2024 · Melhor Projeto Arquitetônico</div>
+    </div>
+  </div>
+
+  <div class="fund-right reveal">
+    <div class="section-tag">Quem somos</div>
+    <h2 class="fund-name">Amanda de Sousa</h2>
+    <p class="fund-role">Fundadora & Diretora Criativa</p>
+
+    <p class="fund-bio">
+      Graduanda em Arquitetura e Urbanismo pelo IDP, Brasília. Pós-graduação em Design de Interiores pela Ebac. Empreendedora desde a infância, com trajetória marcada por autonomia, determinação e visão de longo prazo.
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">6 anos</div>
+        <div class="tl-content">
+          <strong>Primeiro negócio</strong>
+          <span>Empreendedora desde a infância — primeira experiência identificando oportunidades e gerando renda própria.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year alt">15 anos</div>
+        <div class="tl-content">
+          <strong>Autofinanciamento</strong>
+          <span>Financiou com recursos próprios seu intercâmbio para a Itália, realizado em 2025.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023</div>
+        <div class="tl-content">
+          <strong>Ara Arquitetura</strong>
+          <span>Idealização com identidade visual e modelo de negócio estruturados.</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year alt">2025</div>
+        <div class="tl-content">
+          <strong>Bolsa Internacional</strong>
+          <span>IBS Américas + CUOA Business School — International Management & Leadership (2027).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-tag reveal">Entre em contato</div>
+  <h2 class="section-title reveal">Pronta para construir espaços que transformam.</h2>
+  <p class="contato-sub reveal">
+    Tem um projeto, uma ideia ou quer saber mais sobre arquitetura neuroinclusiva? Fale com a Amanda.
+  </p>
+  <div class="contato-actions reveal">
+    <a href="mailto:contato@araarquitetura.com.br" class="btn-primary hover-target">Enviar mensagem</a>
+    <a href="https://instagram.com/araarquitetura" class="btn-ghost hover-target">@araarquitetura</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 32 32" style="width:32px;height:32px;" fill="none">
+      <ellipse cx="16" cy="20" rx="8" ry="10" fill="#A0432A"/>
+      <circle cx="16" cy="9" rx="7" ry="6" fill="#C8621A"/>
+      <ellipse cx="10" cy="26" rx="4" ry="6" fill="#4A5A2A" transform="rotate(-15 10 26)"/>
+      <circle cx="19" cy="7" r="2" fill="#2C1A0E"/>
+    </svg>
+    <div>
+      <span>ara</span>
+      <small>arquitetura</small>
+    </div>
+  </div>
+
+  <div class="footer-tagline">
+    "Espaços que elevam, libertam e conectam — começando agora."
+  </div>
+
+  <div class="footer-copy">© 2026 Ara Arquitetura · Brasília, Brasil</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('.hover-target, a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
